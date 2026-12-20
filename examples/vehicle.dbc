@@ -1,0 +1,57 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_: 500000:
+
+BU_: ECU CLUSTER BODY DIAG
+
+BO_ 256 EngineData: 8 ECU
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|8000] "rpm" CLUSTER
+ SG_ EngineTemp : 16|8@1+ (1,-40) [-40|215] "degC" CLUSTER
+ SG_ Throttle : 24|8@1+ (0.4,0) [0|100] "%" CLUSTER
+ SG_ OilPressure : 32|8@1+ (0.05,0) [0|12] "bar" CLUSTER
+ SG_ IntakeTemp : 40|8@1- (1,0) [-40|80] "degC" CLUSTER
+
+BO_ 512 VehicleDynamics: 8 ECU
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|250] "km/h" CLUSTER
+ SG_ SteeringAngle : 23|16@0- (0.1,0) [-540|540] "deg" CLUSTER
+ SG_ BrakePressure : 32|8@1+ (0.5,0) [0|120] "bar" CLUSTER
+ SG_ Gear : 40|4@1+ (1,0) [0|8] "" CLUSTER
+
+BO_ 768 BodyStatus: 4 BODY
+ SG_ BatteryVoltage : 0|8@1+ (0.1,0) [0|16] "V" CLUSTER
+ SG_ AmbientTemp : 8|8@1- (1,0) [-40|60] "degC" CLUSTER
+ SG_ DoorFlags : 16|8@1+ (1,0) [0|255] "" CLUSTER
+
+BO_ 2566844672 DiagStatus: 8 DIAG
+ SG_ Uptime : 0|16@1+ (1,0) [0|65535] "s" CLUSTER
+ SG_ FaultCount : 16|8@1+ (1,0) [0|255] "" CLUSTER
